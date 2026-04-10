@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biografia Personal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #38bdf8);
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .tarjeta {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            padding: 35px 30px;
+            animation: aparecer 0.6s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .titulo {
+            font-size: 30px;
+            color: #0f172a;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitulo {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .campo p {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dbeafe;
+            border-radius: 14px;
+            font-size: 15px;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .foto-autor {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .foto-autor img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #1e3a8a;
+            margin: 20px 0 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+            color: #334155;
+        }
+
+        ul li {
+            margin-bottom: 6px;
+        }
+
+        .imagenes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .imagenes img {
+            border-radius: 14px;
+            width: 150px;
+            height: 120px;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .imagenes img:hover {
+            transform: scale(1.05);
+        }
+
+        .boton {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+            margin-top: 25px;
+        }
+
+        .boton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .boton a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <div class="tarjeta">
+
+        <h1 class="titulo">Biografía Personal</h1>
+        <p class="subtitulo">Información general del estudiante</p>
+
+        <div class="foto-autor">
+            <img th:src="@{fotoAutor.png}" alt="Foto del autor">
+        </div>
+
+        <div class="campo">
+            <label>Nombres</label>
+            <p th:text="${Nombres}"></p>
+        </div>
+
+        <div class="campo">
+            <label>Apellidos</label>
+            <p th:text="${Apellidos}"></p>
+        </div>
+
+        <div class="campo">
+            <label>Edad</label>
+            <p th:text="${Edad}"></p>
+        </div>
+
+        <div class="campo">
+            <label>Código técnico</label>
+            <p th:text="${códigoTécnico}"></p>
+        </div>
+
+        <div class="campo">
+            <label>Profesor</label>
+            <p th:text="${Profesor}"></p>
+        </div>
+
+        <h2>Gustos personales</h2>
+        <ul>
+            <li th:each="gust: ${gustosPersonales}" th:text="${gust}"></li>
+        </ul>
+
+        <h2>Top momentos en Kinal</h2>
+        <div class="imagenes">
+            <img th:src="@{fotoPersonal.png}">
+            <img th:src="@{fotoPersonal2.png}">
+            <img th:src="@{fotoPersonal3.png}">
+            <img th:src="@{fotoPersonal4.png}">
+            <img th:src="@{fotoPersonal5.png}">
+        </div>
+
+        <button class="boton">
+            <a th:href="@{/usuario}">Ir a Usuarios</a>
+        </button>
+        <button class="boton">
+            <a th:href="@{/datos}">Ir a Datos</a>
+        </button>
+        <button class="boton">
+            <a th:href="@{/home}">Regresar a Home</a>
+        </button>
+
+    </div>
+</div>
+</body>
+</html>
